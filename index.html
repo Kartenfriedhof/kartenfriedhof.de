@@ -1056,7 +1056,7 @@ function ansicht() {
       zuletzt = h;
     } else {
       const warAnsicht = zuletzt !== null;
-      start.hidden = false; v.hidden = true; v.textContent = ''; html.classList.remove('in-ansicht'); document.title = 'Kartenfriedhof Shop B';
+      start.hidden = false; v.hidden = true; v.textContent = ''; html.classList.remove('in-ansicht'); document.title = 'Kartenfriedhof';
       zuletzt = null;
       const ziel = h && document.getElementById(h);
       if (ziel) requestAnimationFrame(() => ziel.scrollIntoView({ behavior: warAnsicht ? 'instant' : 'smooth' }));
