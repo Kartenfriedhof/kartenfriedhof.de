@@ -83,6 +83,9 @@ def display(ziel, code, name):
         if not (info and info['url'].startswith('https://img.yugipedia.com/') and info.get('size', 0) < 3_000_000):
             continue
         n = re.sub(r'[^a-z0-9-]+', '-', name.lower().translate(str.maketrans({'ä': 'ae', 'ö': 'oe', 'ü': 'ue', 'ß': 'ss'}))).strip('-')[:50]
+        for endung in ('webp', 'png'):                  # schon da: nicht jede Woche neu schreiben
+            if os.path.exists(os.path.join(ziel, 'bilder', f'tcg-{n}-display.{endung}')):
+                return f'bilder/tcg-{n}-display.{endung}'
         try:
             daten = holen(info['url'], roh=True)
             try:                                       # verkleinern (das Original hat oft 400 KB und mehr), wenn Pillow da ist
