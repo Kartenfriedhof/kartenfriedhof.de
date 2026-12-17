@@ -14,7 +14,11 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: pip install --quiet pillow==11.0.0      # nur zum Verkleinern der Displays von Yugipedia
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'          # feste Version, für die es Pillow fertig gebaut gibt
+      - run: pip install --quiet pillow==11.0.0      # nur zum Verkleinern der Displays von Yugipedia, ohne geht es auch (dann PNG)
+        continue-on-error: true
       - run: python3 abgleich/kalender.py .
       - name: Hochladen, wenn sich etwas geändert hat
         env:
