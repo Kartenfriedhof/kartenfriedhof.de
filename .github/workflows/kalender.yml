@@ -1,0 +1,29 @@
+# Wöchentlicher Abgleich des Release-Kalenders. Liegt im Repo der Website unter .github/workflows/kalender.yml
+# (online-stellen.sh kopiert es dorthin). Holt Termine und Packungsbilder von yugioh-card.com (Displays von TCG-Booster-Sets von Yugipedia), schreibt kalender.json und bilder/.
+name: Release-Kalender
+on:
+  schedule:
+    - cron: '23 3 * * 1'        # montags früh (UTC)
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  abgleich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow==11.0.0      # nur zum Verkleinern der Displays von Yugipedia
+      - run: python3 abgleich/kalender.py .
+      - name: Hochladen, wenn sich etwas geändert hat
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name Kartenfriedhof
+          git config user.email info@kartenfriedhof.de
+          git add kalender.json bilder
+          if git diff --cached --quiet; then echo "Nichts Neues"; exit 0; fi
+          git commit -m "Release-Kalender abgeglichen"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true

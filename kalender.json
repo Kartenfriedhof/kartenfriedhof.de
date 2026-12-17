@@ -1,0 +1,114 @@
+{
+ "stand": "17.12.2026",
+ "quelle": "yugioh-card.com (Konami)",
+ "releases": [
+  {
+   "datum": "2026-11-12",
+   "name": "Magnificent Maestros",
+   "welt": "tcg",
+   "art": "Set"
+  },
+  {
+   "datum": "2026-11-21",
+   "name": "Revolution Booster",
+   "welt": "ocg",
+   "art": "Konzept-Pack",
+   "jp": "方界・マリンセス・ゴーストリック",
+   "bild": "bilder/ocg-revolution-booster.png"
+  },
+  {
+   "datum": "2026-12-03",
+   "name": "Glorious Victors",
+   "welt": "tcg",
+   "art": "Booster"
+  },
+  {
+   "datum": "2026-12-05",
+   "name": "The Chronicles Deck DX",
+   "welt": "ocg",
+   "art": "Structure Deck",
+   "jp": "マギストス",
+   "bild": "bilder/ocg-the-chronicles-deck-dx.png"
+  },
+  {
+   "datum": "2026-12-10",
+   "name": "Structure Deck: Seto Kaiba",
+   "welt": "tcg",
+   "art": "Structure Deck",
+   "bild": "bilder/tcg-structure-deck-seto-kaiba.webp"
+  },
+  {
+   "datum": "2026-12-10",
+   "name": "Structure Deck: Yugi Muto",
+   "welt": "tcg",
+   "art": "Structure Deck"
+  },
+  {
+   "datum": "2026-12-19",
+   "name": "Premium Pack 2027",
+   "welt": "ocg",
+   "art": "Konzept-Pack",
+   "info": "Nur auf der Jump Festa und im Versandhandel",
+   "bild": "bilder/ocg-premium-pack-2027.png"
+  },
+  {
+   "datum": "2026-12-19",
+   "name": "Yu-Gi-Oh! The Dark Side of Dimensions 10th Anniversary Movie Box",
+   "welt": "ocg",
+   "art": "Special Pack",
+   "bild": "bilder/ocg-yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-mo.png"
+  },
+  {
+   "datum": "2027-01-23",
+   "name": "Pride and Soul",
+   "welt": "ocg",
+   "art": "Booster",
+   "bild": "bilder/ocg-pride-and-soul.png"
+  },
+  {
+   "datum": "2027-01-28",
+   "name": "Unsterblicher Phönix",
+   "welt": "tcg",
+   "art": "Booster",
+   "bild": "bilder/tcg-unsterblicher-phoenix.webp"
+  },
+  {
+   "datum": "2027-02-25",
+   "name": "Structure Deck: HERO Force",
+   "welt": "tcg",
+   "art": "Structure Deck",
+   "bild": "bilder/tcg-structure-deck-hero-force.webp"
+  },
+  {
+   "datum": "2027-02-27",
+   "name": "Rarity Collection: Climax Scene Edition",
+   "welt": "ocg",
+   "art": "Special Pack"
+  },
+  {
+   "datum": "2027-03",
+   "ungefaehr": "Ende März",
+   "name": "Complete File",
+   "welt": "ocg",
+   "art": "Special Pack",
+   "jp": "罪宝狩りの悪魔",
+   "info": "Nur bei Konami Style",
+   "bild": "bilder/ocg-complete-file.png"
+  },
+  {
+   "datum": "2027-03-18",
+   "name": "Maze of Machines",
+   "welt": "tcg",
+   "art": "Booster",
+   "info": "7 Karten je Pack",
+   "bild": "bilder/tcg-maze-of-machines-display.webp"
+  },
+  {
+   "datum": "2027-04-29",
+   "name": "Pride and Soul",
+   "welt": "tcg",
+   "art": "Booster",
+   "bild": "bilder/tcg-pride-and-soul.webp"
+  }
+ ]
+}
