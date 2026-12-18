@@ -73,10 +73,10 @@ html.laedt .nacht{opacity:0}
 html.nacht-ein .nacht{animation:nacht-ein .8s cubic-bezier(.2,.7,.2,1) both}
 @keyframes nacht-ein{from{opacity:0}to{opacity:1}}
 .korn{position:fixed;top:-128px;left:-128px;right:0;bottom:0;z-index:31;pointer-events:none;background:var(--korn) 0 0/120px;opacity:.09;will-change:transform}
-html.rk1 .korn,html.rk2 .korn{animation:korn .84s steps(1,end) infinite}
+html.rk1 .korn,html.rk2 .korn{animation:korn .84s linear infinite}   /* Sprünge über Halte-Keyframes, nicht steps(): das kann Safari nicht auf der Grafikkarte */
 html.rk2 .korn{opacity:.15;background-size:150px}
 html.rk3 .korn{display:none}
-@keyframes korn{0%{transform:translate3d(0,0,0)}8%{transform:translate3d(71px,23px,0)}17%{transform:translate3d(18px,97px,0)}25%{transform:translate3d(104px,58px,0)}33%{transform:translate3d(41px,6px,0)}42%{transform:translate3d(87px,112px,0)}50%{transform:translate3d(9px,44px,0)}58%{transform:translate3d(63px,79px,0)}67%{transform:translate3d(115px,15px,0)}75%{transform:translate3d(32px,66px,0)}83%{transform:translate3d(94px,101px,0)}92%{transform:translate3d(52px,37px,0)}}
+@keyframes korn{0%,7.9%{transform:translate3d(0,0,0)}8.1%,16.9%{transform:translate3d(71px,23px,0)}17.1%,24.9%{transform:translate3d(18px,97px,0)}25.1%,32.9%{transform:translate3d(104px,58px,0)}33.1%,41.9%{transform:translate3d(41px,6px,0)}42.1%,49.9%{transform:translate3d(87px,112px,0)}50.1%,57.9%{transform:translate3d(9px,44px,0)}58.1%,66.9%{transform:translate3d(63px,79px,0)}67.1%,74.9%{transform:translate3d(115px,15px,0)}75.1%,82.9%{transform:translate3d(32px,66px,0)}83.1%,99.9%{transform:translate3d(94px,101px,0)}}
 @media (prefers-reduced-motion:reduce){html.rk1 .korn,html.rk2 .korn{animation:none}}
 .ohne-gl .n-vorn{background:linear-gradient(to top,rgba(150,135,175,.32),transparent)}
 .kopf{position:fixed;top:0;left:0;right:0;z-index:40;padding-top:env(safe-area-inset-top, 0px)}
@@ -2174,7 +2174,7 @@ function nebel() {
       z.c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); z.verloren = true; z.gl = null; });
       z.c.addEventListener('webglcontextrestored', () => { z.verloren = false; z.neu = true; });
     }
-    const gl = z.c.getContext('webgl', { antialias: false, depth: false, stencil: false, premultipliedAlpha: true, powerPreference: 'low-power' });
+    const gl = z.c.getContext('webgl', { antialias: false, depth: false, stencil: false, premultipliedAlpha: true, preserveDrawingBuffer: true, powerPreference: 'low-power' });   // Puffer behalten: Safari am iPhone zeigte zwischen zwei Nebelbildern teils einen leeren Puffer (Flackern)
     if (!gl) { ohne(); return false; }
     if (gl.isContextLost()) return false;
     const teil = (art, text) => { const sh = gl.createShader(art); gl.shaderSource(sh, text); gl.compileShader(sh); return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null; };
@@ -2203,7 +2203,10 @@ function nebel() {
     if (w !== z.w || Math.abs(h - z.h) > z.h * .15) { z.w = z.c.width = w; z.h = z.c.height = h; z.neu = true; }   // kleine Höhenänderungen (Adressleiste) streckt der Browser
   });
   mass(); addEventListener('resize', mass); if ('ResizeObserver' in window) { const ro = new ResizeObserver(mass); ziele.forEach((z) => ro.observe(z.c)); }
-  let zuletzt = 0, nebelPause = 0, nebelLetzt = 0;
+  let zuletzt = 0, nebelPause = 0, nebelLetzt = 0, rollt = -1e9;
+  // Am Handy hält der Nebel beim Scrollen kurz an: Safari am iPhone schickt sonst bei jedem Nebelbild neue Ebenen an die Anzeige,
+  // während es scrollt, das Startbild stockte. Leinwände, die neu ins Bild kommen, werden trotzdem sofort gezeichnet (kein Aufspringen).
+  if (GROB) addEventListener('scroll', () => { rollt = performance.now(); }, { passive: true });
   const male = (ms, nurNeue) => {
     const t = (ms - nebelPause) / 1000;
     for (const z of ziele) {
@@ -2216,7 +2219,7 @@ function nebel() {
     }
   };
   laeufer.add((ms) => {
-    if (document.hidden || html.classList.contains('gesperrt') || html.classList.contains('intro') || $('#foto-dialog').open || $('#termin-detail').open) {
+    if (ms - rollt < 250 || document.hidden || html.classList.contains('gesperrt') || html.classList.contains('intro') || $('#foto-dialog').open || $('#termin-detail').open) {
       nebelPause += ms - (nebelLetzt || ms); nebelLetzt = ms;
       male(ms, true);                   // auch in der Pause: eine Leinwand, die neu ins Bild kommt, nie leer zeigen
       return true;
@@ -3060,7 +3063,10 @@ function logoFlug() {
   const WORT = [(-106 + 251.4) / 259.4, (6 + 251.4) / 259.4];        // Lage des Schriftzugs im großen Logo (viewBox 2.3 -251.4 1361.8 259.4)
   const kl = (k, v) => [$('#kopf'), $('.nacht')].forEach((el) => el && el.classList.toggle(k, v));   // Zustände an Kopfleiste und Startbild, nicht am Dokument
   const ende = (fertig) => { kl('flug', false); kl('flug-fertig', fertig); kl('name-weg', fertig); ziel.style.transform = ''; const t = tiere(); if (t) t.style.opacity = ''; };
-  if (!gross || !ziel || ruhig) {
+  // Am Handy kein Flug (18.12.2026, 20:28, er am iPhone: „es flackert jetzt und stockt immer noch“): Safari rechnet Bewegung, die am
+  // Scrollen hängt, nicht auf der Grafikkarte, das Logo lief dem Namen hinterher und blitzte. Dort blendet das Logo in der Kopfleiste
+  // einfach ein, sobald der Name aus dem Startbild gescrollt ist, und die Kopfleiste bekommt ihren Grund über .fest.
+  if (!gross || !ziel || ruhig || GROB) {
     if (gross && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => kl('name-weg', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' }).observe(gross);
     else kl('name-weg', true);
     return;
