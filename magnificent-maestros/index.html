@@ -57,10 +57,18 @@ main{overflow-x:clip}
 .innen{width:100%;max-width:calc(var(--breite) + var(--rand-l) + var(--rand-r));margin:0 auto;padding-left:var(--rand-l);padding-right:var(--rand-r)}
 canvas.nebel{position:absolute;display:block;pointer-events:none}
 .seite-hinten{position:fixed!important;inset:0;width:100%;height:100%;z-index:0}
-.korn{position:fixed;inset:0;z-index:31;pointer-events:none;background:var(--korn) 0 0/120px;opacity:.09}
+/* Rauschen (18.12.2026, er: „zu statisch“): Filmkorn, das springt statt stillzustehen. Die Fläche ragt 128 px nach links und oben über den Rand
+   und springt je Schritt um bis zu 120 px (eine Kachel), nur über Verschieben, also ohne Neuzeichnen. 1 fein, 2 kräftig, 3 aus. */
+.korn{position:fixed;top:-128px;left:-128px;right:0;bottom:0;z-index:31;pointer-events:none;background:var(--korn) 0 0/120px;opacity:.09;will-change:transform}
+html.rk1 .korn,html.rk2 .korn{animation:korn .84s steps(1,end) infinite}
+html.rk2 .korn{opacity:.15;background-size:150px}
+html.rk3 .korn{display:none}
+@keyframes korn{0%{transform:translate3d(0,0,0)}8%{transform:translate3d(71px,23px,0)}17%{transform:translate3d(18px,97px,0)}25%{transform:translate3d(104px,58px,0)}33%{transform:translate3d(41px,6px,0)}42%{transform:translate3d(87px,112px,0)}50%{transform:translate3d(9px,44px,0)}58%{transform:translate3d(63px,79px,0)}67%{transform:translate3d(115px,15px,0)}75%{transform:translate3d(32px,66px,0)}83%{transform:translate3d(94px,101px,0)}92%{transform:translate3d(52px,37px,0)}}
+@media (prefers-reduced-motion:reduce){html.rk1 .korn,html.rk2 .korn{animation:none}}
 .ohne-gl .n-vorn{background:linear-gradient(to top,rgba(150,135,175,.32),transparent)}
 .kopf{position:fixed;top:0;left:0;right:0;z-index:40;padding-top:env(safe-area-inset-top, 0px)}
-.kopf::before{content:"";position:absolute;inset:0;background:rgba(12,10,15,.84);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 -1px 0 var(--linie)}
+.kopf::before{content:"";position:absolute;inset:0;background:rgba(12,10,15,.86);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);box-shadow:inset 0 -1px 0 var(--linie)}
+@media (max-width:899px),(pointer:coarse){.kopf::before{background:rgba(12,10,15,.96);-webkit-backdrop-filter:none;backdrop-filter:none}}
 .kopf::after{content:"";position:absolute;left:0;right:0;top:100%;height:20px;background:linear-gradient(rgba(12,10,15,.5),transparent);opacity:0;pointer-events:none;transition:opacity var(--d-lang) var(--e-hover)}
 .kopf.fest::after{opacity:1}
 .kopf-innen{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:var(--kopf-h)}
@@ -602,7 +610,7 @@ html{scrollbar-color:#3a3242 var(--tiefe)}
 @media (max-width:480px){.su-treffer em.bald{display:none}}
 @media (prefers-reduced-motion:reduce){.ware-karte .nische,.nische-rahmen::after,.su-platte,.su-grund{transition:none}.ware-karte:hover .nische,.ware-karte:hover .nische-rahmen::after{transform:none}}
 .kopf::before{transition:background-color var(--d-lang) var(--e-hover),box-shadow var(--d-lang) var(--e-hover)}
-html:not(.in-ansicht) .kopf:not(.fest)::before{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+html:not(.in-ansicht):not(.kopf-zeit) .kopf:not(.fest)::before{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
 .menue-auf{display:none}
 @media (max-width:899px){
   .kategorien{display:none}
@@ -782,11 +790,14 @@ html.intro .funkel,html.intro .licht,html.intro .flamme{animation-play-state:pau
 .mond,.sb-mond{overflow:hidden}
 .mond-schatten{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);border-radius:50%;filter:blur(.8px)}
 .mond-schatten path{fill:rgba(9,7,13,.86)}
-.mondlicht{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;filter:blur(10px);
+/* Mondlicht: Unschärfe und Maske sitzen im ::before und werden einmal gezeichnet; bewegt wird nur die Ebene darüber (Atmen, Scrollen).
+   Vorher lagen Unschärfe und „screen“ auf der bewegten Ebene und wurden bei jedem Bild neu gerechnet (18.12.2026, Scrollen ruckelte). */
+.mondlicht{position:absolute;inset:0;z-index:2;pointer-events:none;
   --mx:calc(100% - max(var(--rand-r), 10vw) - clamp(28px,2.8vw,44px));--my:calc(var(--kopf-ges) + env(safe-area-inset-top, 0px) + 6vh + clamp(28px,2.8vw,44px));
-  background:conic-gradient(from 196deg at var(--mx) var(--my),transparent 0deg,rgba(226,212,250,.075) 5deg,transparent 11deg,transparent 18deg,rgba(226,212,250,.05) 22deg,transparent 29deg,transparent 37deg,rgba(226,212,250,.06) 41deg,transparent 48deg,transparent 360deg);
-  -webkit-mask-image:radial-gradient(circle at var(--mx) var(--my),#000 0,#000 18%,transparent 70%);mask-image:radial-gradient(circle at var(--mx) var(--my),#000 0,#000 18%,transparent 70%);
   animation:mondatem 11s ease-in-out infinite alternate}
+.mondlicht::before{content:"";position:absolute;inset:0;filter:blur(10px);
+  background:conic-gradient(from 196deg at var(--mx) var(--my),transparent 0deg,rgba(226,212,250,.075) 5deg,transparent 11deg,transparent 18deg,rgba(226,212,250,.05) 22deg,transparent 29deg,transparent 37deg,rgba(226,212,250,.06) 41deg,transparent 48deg,transparent 360deg);
+  -webkit-mask-image:radial-gradient(circle at var(--mx) var(--my),#000 0,#000 18%,transparent 70%);mask-image:radial-gradient(circle at var(--mx) var(--my),#000 0,#000 18%,transparent 70%);}
 @keyframes mondatem{from{opacity:.55}to{opacity:1}}
 @media (max-width:639px){.mondlicht{--mx:calc(93vw - 24px);--my:calc(var(--kopf-ges) + env(safe-area-inset-top, 0px) + 34px)}}
 .glimmen{position:absolute;left:0;right:0;bottom:24%;height:80%;pointer-events:none;mix-blend-mode:screen}
@@ -1020,7 +1031,8 @@ html{scroll-padding-top:calc(var(--kopf-ges) + env(safe-area-inset-top, 0px))}
 .nacht.kulisse-an .mond{--mw:clamp(60px,6vw,96px);width:var(--mw);right:auto;left:calc(var(--k-mx) - var(--mw) / 2);top:calc(var(--k-my) - var(--mw) / 2)}
 .nacht.kulisse-an .mondlicht{--mx:var(--k-mx);--my:var(--k-my)}
 html.intro .kerzen i{animation-play-state:paused}
-.nacht.kulisse-an .n-hinten{display:none}.nacht.kulisse-an .n-vorn{opacity:.5}
+.nacht.kulisse-an .n-hinten,.nacht.kulisse-an .ebene.fern,.nacht.kulisse-an .ebene.mitte,.nacht.kulisse-an .ebene.vorn{display:none}
+.nacht.kulisse-an .geist.echt .ware-bild::after{content:none;animation:none}.nacht.kulisse-an .n-vorn{opacity:.5}
 .geist.echt.zentrum{--v:0s}
 .geist.echt.links,.geist.echt.rechts{--v:.16s}
 .nacht.kulisse-an .schlund,.nacht.kulisse-an .saeule,.nacht.kulisse-an .glimmen{display:none}
@@ -2098,6 +2110,12 @@ html.style.setProperty('--hochformat', 'url("' + $('.kulisse source').srcset + '
 
 html.lang = 'de';
 const laeufer = new Set();
+// Scroll-Zeitleiste (Chrome, Edge, Safari 26): Bewegung, die am Scrollen hängt, rechnet die Grafikkarte im selben Bild wie die Seite.
+// Vorher setzte das Skript sie ein Bild später, Startbild und Logo zitterten dadurch gegen die Seite, am Handy am stärksten
+// (18.12.2026, er: „garnicht stable und hackt rum, erst recht auf Handy“). GROB: Finger statt Maus.
+const SCROLL_ZEIT = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'));
+const GROB = matchMedia('(pointer: coarse)').matches;
+const scrollStil = (id) => { let st = document.getElementById(id); if (!st) { st = document.createElement('style'); st.id = id; document.head.append(st); } return st; };
 const NEBEL = {
   hinten: { dichte: .82, boden: .62, schleier: .12, saat: 0.0,  c1: [.50, .45, .60], c2: [.92, .88, .98], licht: [.76, .84, .9], tempo: 1.0 },
   vorn:   { dichte: .9,  boden: .8,  schleier: .00, saat: 7.3,  c1: [.36, .32, .45], c2: [.84, .42, .66], licht: [.50, .14, .55], tempo: 1.3 },
@@ -2123,60 +2141,88 @@ void main(){
   vec3 c = mix(C1, C2, clamp(l, 0., 1.)) * (.72 + .56 * q.x);
   gl_FragColor = vec4(c * d, d);
 }`;
+/* Nebel: Jede Leinwand zeichnet mit ihrem eigenen WebGL-Kontext direkt (18.12.2026). Vorher rechnete ein unsichtbarer Kontext und
+   jedes Bild wurde in eine 2D-Leinwand kopiert; kleine 2D-Leinwände liegen im Hauptspeicher, das Kopieren zwang die Grafikkarte
+   bei jedem Bild zum Warten. Beim Scrollen läuft der Nebel weiter (ein Stillstand ließ ihn danach aufspringen, er: „Fog kommt abrupt,
+   ganz oben und unten“). Leinwände werden schon 60 % einer Fensterhöhe vor dem Sichtbarwerden gezeichnet, nie leer gezeigt. */
 function nebel() {
   if(ruhig){html.classList.add('ohne-gl');return;}
-  const ziele = $$('canvas.nebel').map((c) => ({ c, x: c.getContext('2d'), a: NEBEL[c.dataset.art], da: false, w: 0, h: 0 }));
-  const glc = document.createElement('canvas');
-  glc.width = 512; glc.height = 384;
-  const gl = glc.getContext('webgl', { antialias: false, depth: false, stencil: false, premultipliedAlpha: true });
   const ohne = () => html.classList.add('ohne-gl');
-  if (!gl) return ohne();
-  const teil = (art, text) => { const s = gl.createShader(art); gl.shaderSource(s, text); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
-  const vs = teil(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'), fs = teil(gl.FRAGMENT_SHADER, FS);
-  if (!vs || !fs) return ohne();
-  const pr = gl.createProgram();
-  gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return ohne();
-  gl.useProgram(pr);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'p'); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'p'), 2, gl.FLOAT, false, 0, 0);
-  const U = {}; for (const k of ['R', 'T', 'P', 'C1', 'C2', 'L']) U[k] = gl.getUniformLocation(pr, k);
-  const io = new IntersectionObserver((es) => es.forEach((e) => { ziele.find((z) => z.c === e.target).da = e.isIntersecting; }));
+  if (!window.WebGLRenderingContext) return ohne();
+  const ziele = $$('canvas.nebel').map((c) => ({ c, gl: null, U: null, a: NEBEL[c.dataset.art], da: false, w: 0, h: 0, neu: true }));
+  const bereit = (z) => {               // Kontext erst, wenn die Leinwand gebraucht wird (die hintere Ebene im Startbild ist mit Kulisse aus)
+    if (z.gl) return true;
+    const gl = z.c.getContext('webgl', { antialias: false, depth: false, stencil: false, premultipliedAlpha: true, powerPreference: 'low-power' });
+    if (!gl) { ohne(); return false; }
+    const teil = (art, text) => { const sh = gl.createShader(art); gl.shaderSource(sh, text); gl.compileShader(sh); return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null; };
+    const vs = teil(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'), fs = teil(gl.FRAGMENT_SHADER, FS);
+    if (!vs || !fs) { ohne(); return false; }
+    const pr = gl.createProgram();
+    gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.bindAttribLocation(pr, 0, 'p'); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { ohne(); return false; }
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    const U = {}; for (const k of ['R', 'T', 'P', 'C1', 'C2', 'L']) U[k] = gl.getUniformLocation(pr, k);
+    const a = z.a;                      // Farben und Form ändern sich nie, nur Größe und Zeit
+    gl.uniform4f(U.P, a.dichte, a.boden, a.schleier, a.saat);
+    gl.uniform3fv(U.C1, a.c1); gl.uniform3fv(U.C2, a.c2); gl.uniform3fv(U.L, a.licht);
+    z.gl = gl; z.U = U;
+    return true;
+  };
+  const io = new IntersectionObserver((es) => es.forEach((e) => { const z = ziele.find((q) => q.c === e.target); z.da = e.isIntersecting; if (z.da) z.neu = true; }), { rootMargin: '60% 0px 60% 0px' });
   ziele.forEach((z) => io.observe(z.c));
   const mass = () => ziele.forEach((z) => {
-    const r = z.c.getBoundingClientRect(), k = klemm(r.width / 280, 2, 4.5);
+    const r = z.c.getBoundingClientRect(); if (!r.width || !r.height) return;
+    const k = klemm(r.width / 280, 2, 4.5);
     const w = klemm(Math.round(r.width / k), 64, 512), h = klemm(Math.round(r.height / k), 48, 384);
-    if (w !== z.w || h !== z.h) { z.w = z.c.width = w; z.h = z.c.height = h; }
+    if (w !== z.w || h !== z.h) { z.w = z.c.width = w; z.h = z.c.height = h; z.neu = true; }
   });
-  mass(); addEventListener('resize', mass);
+  mass(); addEventListener('resize', mass); if ('ResizeObserver' in window) { const ro = new ResizeObserver(mass); ziele.forEach((z) => ro.observe(z.c)); }
   let zuletzt = 0, nebelPause = 0, nebelLetzt = 0;
-  const male = (ms) => {
-    const t = ruhig ? 40 : (ms - nebelPause) / 1000;
+  const male = (ms, nurNeue) => {
+    const t = (ms - nebelPause) / 1000;
     for (const z of ziele) {
-      if (!z.da || !z.w || !z.x) continue;
-      if (z.c.dataset.art === 'seite' && !html.classList.contains('in-ansicht') && scrollY < innerHeight * .3) continue;
-      const a = z.a;
+      if (!z.da || !z.w || (nurNeue && !z.neu) || !bereit(z)) continue;
+      const gl = z.gl;
       gl.viewport(0, 0, z.w, z.h);
-      gl.uniform2f(U.R, z.w, z.h); gl.uniform1f(U.T, t * a.tempo);
-      gl.uniform4f(U.P, a.dichte, a.boden, a.schleier, a.saat);
-      gl.uniform3fv(U.C1, a.c1); gl.uniform3fv(U.C2, a.c2); gl.uniform3fv(U.L, a.licht);
+      gl.uniform2f(z.U.R, z.w, z.h); gl.uniform1f(z.U.T, t * z.a.tempo);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      z.x.clearRect(0, 0, z.w, z.h);
-      z.x.drawImage(glc, 0, glc.height - z.h, z.w, z.h, 0, 0, z.w, z.h);
+      z.neu = false;
     }
   };
   laeufer.add((ms) => {
-    if (document.hidden || html.classList.contains('gesperrt') || html.classList.contains('intro') || $('#foto-dialog').open || $('#termin-detail').open) { nebelPause += ms - (nebelLetzt || ms); nebelLetzt = ms; return true; }
+    if (document.hidden || html.classList.contains('gesperrt') || html.classList.contains('intro') || $('#foto-dialog').open || $('#termin-detail').open) {
+      nebelPause += ms - (nebelLetzt || ms); nebelLetzt = ms;
+      male(ms, true);                   // auch in der Pause: eine Leinwand, die neu ins Bild kommt, nie leer zeigen
+      return true;
+    }
     nebelLetzt = ms;
-    if (ms - zuletzt < (innerWidth<900 ? 48 : 32)) return true;
-    zuletzt = ms; male(ms);
-    return !ruhig;
+    if (ms - zuletzt < (innerWidth < 900 ? 42 : 32)) { male(ms, true); return true; }
+    zuletzt = ms; male(ms, false);
+    return true;
   });
 }
 function tiefe() {
   if(ruhig)return;
   const nacht = $('.nacht');
+  if (nacht.classList.contains('kulisse-an') && SCROLL_ZEIT) {
+    // Alles im Startbild wandert gemeinsam mit 0,22 der Scrollstrecke, bis das Startbild aus dem Blick ist (wie bisher, nur ohne Skript je Bild)
+    const st = scrollStil('stil-tiefe');
+    let h0 = 0;
+    const setzen = () => {
+      const h = nacht.offsetHeight; if (!h || h === h0) return; h0 = h;
+      const r = `animation-timeline:scroll(root block);animation-range:0px ${h}px`;
+      st.textContent = `@keyframes tiefe{from{translate:0 0}to{translate:0 ${(h * .22).toFixed(1)}px}}`
+        + `.nacht.kulisse-an>*{animation:tiefe linear both;${r}}`
+        + `.nacht.kulisse-an>.mondlicht{animation:mondatem 11s ease-in-out infinite alternate,tiefe linear both;animation-timeline:auto,scroll(root block);animation-range:normal,0px ${h}px}`
+        + `html.intro .nacht.kulisse-an>.mondlicht{animation-play-state:paused,running}`;
+    };
+    setzen(); addEventListener('resize', setzen); if ('ResizeObserver' in window) new ResizeObserver(setzen).observe(nacht);
+    return;
+  }
+  if (GROB) return;   // Handy ohne Scroll-Zeitleiste: lieber ein ruhiges Startbild als eins, das gegen die Seite zittert
   const schichten = nacht.classList.contains('kulisse-an') ? [...nacht.children].map((e) => ({ e, t: .22 })) : $$('[data-t]', nacht).map((e) => ({ e, t: +e.dataset.t }));
   let letztes = -1;
   laeufer.add(() => {
@@ -2963,6 +3009,7 @@ function gruft() {
 const KOPF_VARIANTEN = ['1', '2', '3', '4', '5', '6', '7', '8'];
 const MITTIG = ['3', '6', '7', '8'];   // Logo in der Mitte
 const SCHRIFT_OBEN = '1';
+const RAUSCHEN = '1';
 function kopfMarkieren() {
   const h = siteHash(), seite = Object.hasOwn(SEITEN, h) ? SEITEN[h] : null;
   $$('#kb-nav [data-ziel], #kb-nav2 [data-ziel], #kb-panel [data-ziel]').forEach((a) => {
@@ -2989,6 +3036,7 @@ function logoFlug() {
     else html.classList.add('name-weg');
     return;
   }
+  if (SCROLL_ZEIT && $('.nacht.kulisse-an')) return logoFlugZeit(gross, ziel, WORT);
   let letzt = '';
   laeufer.add(() => {
     const sy = Math.max(0, scrollY), zustand = sy + '|' + innerWidth + '|' + html.className.length;
@@ -3010,6 +3058,57 @@ function logoFlug() {
     ziel.style.transform = `translate(${(l - T.l).toFixed(2)}px,${(t - T.t).toFixed(2)}px) scale(${(b / T.b).toFixed(4)})`;
     html.classList.add('flug'); html.classList.remove('flug-fertig', 'name-weg');
     const f = tiere(); if (f) f.style.opacity = Math.max(0, 1 - p * 3).toFixed(3);
+    return true;
+  });
+}
+/* Dieselbe Flugbahn, aber als Keyframes an der Scroll-Zeitleiste: Das Skript misst nur bei Größenänderung und rechnet die Bahn
+   in 24 Stützstellen vor (Name wandert mit 0,78 nach oben, das Logo gleitet nach smoothstep zum Platz in der Kopfleiste).
+   Beim Scrollen schaltet es nur noch die Zustände (Name sichtbar, im Flug, gelandet). */
+function logoFlugZeit(gross, ziel, WORT) {
+  const st = scrollStil('stil-flug'), nacht = $('.nacht'), buehne = $('.nacht .buehne');
+  let weg = Infinity, schluessel = '', stand = '';
+  const messen = () => {
+    if (html.classList.contains('in-ansicht')) return;
+    html.classList.add('flug-mess');
+    const z = ziel.getBoundingClientRect(), g = gross.getBoundingClientRect();
+    const ty = parseFloat((getComputedStyle(buehne).translate || '0 0').split(' ')[1]) || 0;
+    html.classList.remove('flug-mess');
+    if (!g.width || !z.width) return;
+    const nh = nacht.offsetHeight, T = { l: z.left, t: z.top, b: z.width };
+    const W0 = { l: g.left, t: g.top + g.height * WORT[0] + scrollY - ty, b: g.width };   // Lage des Namens ganz oben
+    weg = Math.max(160, (W0.t - T.t) * .85);
+    const N = 24, k = [];
+    for (let i = 0; i <= N; i++) {
+      const p = i / N, sy = p * weg, e = p * p * (3 - 2 * p);
+      const wt = W0.t - sy + .22 * Math.min(sy, nh);
+      const l = W0.l + (T.l - W0.l) * e, t = wt + (T.t - wt) * e, b = W0.b + (T.b - W0.b) * e;
+      k.push(i === N ? '100%{transform:none}' : `${(p * 100).toFixed(3)}%{transform:translate(${(l - T.l).toFixed(2)}px,${(t - T.t).toFixed(2)}px) scale(${(b / T.b).toFixed(4)})}`);
+    }
+    const r = 'animation-timeline:scroll(root block);animation-range:0px ';
+    st.textContent = `@keyframes flugbahn{${k.join('')}}@keyframes tiere-weg{to{opacity:0}}`
+      + `html:not(.in-ansicht):not(.flug-mess) .kb-logo .kopf-logo{animation:flugbahn linear both;${r}${weg.toFixed(1)}px}`
+      + `html:not(.in-ansicht) .logo-tiere{animation:tiere-weg linear both;${r}${(weg / 3).toFixed(1)}px}`
+      // Grund der Kopfleiste blendet mit dem Flug des Logos ein, statt bei 8 px auf einen Schlag dazustehen (18.12.2026, 19:21, er: „beim Scrollen geht es suddenly weg“)
+      + `@keyframes kopf-ein{from{opacity:0}to{opacity:1}}html.kopf-zeit:not(.in-ansicht) .kopf::before{transition:none;animation:kopf-ein linear both;${r}${weg.toFixed(1)}px}`;
+    html.classList.add('kopf-zeit');
+    zustand();
+  };
+  const setz = (flug, fertig) => {
+    const s = flug + '' + fertig; if (s === stand) return; stand = s;
+    html.classList.toggle('flug', flug); html.classList.toggle('flug-fertig', fertig); html.classList.toggle('name-weg', fertig);
+  };
+  const zustand = () => {
+    if (html.classList.contains('in-ansicht')) return setz(false, true);
+    const sy = Math.max(0, scrollY);
+    if (sy < 1 || html.classList.contains('intro')) return setz(false, false);
+    setz(sy < weg, sy >= weg);
+  };
+  addEventListener('scroll', zustand, { passive: true });
+  if ('ResizeObserver' in window) { const ro = new ResizeObserver(() => messen()); ro.observe(gross); ro.observe(ziel); ro.observe(nacht); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(messen);
+  laeufer.add(() => {   // Auftakt vorbei, Ansicht gewechselt, Fenster anders: neu messen (ohne Layout zu erzwingen, solange sich nichts ändert)
+    const s = innerWidth + '|' + innerHeight + '|' + html.classList.contains('intro') + '|' + html.classList.contains('in-ansicht');
+    if (s !== schluessel) { schluessel = s; stand = ''; messen(); zustand(); }
     return true;
   });
 }
@@ -3552,7 +3651,16 @@ function vorladen() {
   const k = $('.kulisse img'); if (k && k.decode) warten.push(k.decode().catch(() => {}));
   FOTOS_BEREIT = Promise.all(warten);
 }
-for (const f of [kulisse, vorladen, nebel, tiefe, logoTiere, glimmen, nischen, arten, kalender, gruft, kopf, suche, ansicht, kalenderNeu]) { try { f(); } catch (e) { console.error(f.name, e); } }
+// Rauschen: 1 feines Filmkorn (seine Wahl 18.12.2026, 19:29), 2 kräftiger, 3 aus. Umschalter ist raus, die Fassungen bleiben als Einstellung.
+function rauschen() {
+  const setzen = (v) => {
+    ['1', '2', '3'].forEach((x) => html.classList.toggle('rk' + x, x === v));
+    $$('#rk-probe button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.n === v)));
+  };
+  setzen(['1', '2', '3'].includes(RAUSCHEN) ? RAUSCHEN : '1');
+  $$('#rk-probe button').forEach((b) => b.addEventListener('click', () => setzen(b.dataset.n)));
+}
+for (const f of [rauschen, kulisse, vorladen, nebel, tiefe, logoTiere, glimmen, nischen, arten, kalender, gruft, kopf, suche, ansicht, kalenderNeu]) { try { f(); } catch (e) { console.error(f.name, e); } }
 (function bild(ms) { for (const f of laeufer) { try { if (!f(ms)) laeufer.delete(f); } catch (e) { laeufer.delete(f); console.error(e); } } if(!ruhig && laeufer.size)requestAnimationFrame(bild); })(performance.now());
 })();
 
