@@ -3061,10 +3061,9 @@ function logoFlug() {
   const WORT = [(-106 + 251.4) / 259.4, (6 + 251.4) / 259.4];        // Lage des Schriftzugs im großen Logo (viewBox 2.3 -251.4 1361.8 259.4)
   const kl = (k, v) => [$('#kopf'), $('.nacht')].forEach((el) => el && el.classList.toggle(k, v));   // Zustände an Kopfleiste und Startbild, nicht am Dokument
   const ende = (fertig) => { kl('flug', false); kl('flug-fertig', fertig); kl('name-weg', fertig); ziel.style.transform = ''; const t = tiere(); if (t) t.style.opacity = ''; };
-  // Am Handy kein Flug (18.12.2026, 20:28, er am iPhone: „es flackert jetzt und stockt immer noch“): Safari rechnet Bewegung, die am
-  // Scrollen hängt, nicht auf der Grafikkarte, das Logo lief dem Namen hinterher und blitzte. Dort blendet das Logo in der Kopfleiste
-  // einfach ein, sobald der Name aus dem Startbild gescrollt ist, und die Kopfleiste bekommt ihren Grund über .fest.
-  if (!gross || !ziel || ruhig || GROB) {
+  // Am Handy fliegt der Name wieder (18.12.2026, 20:50, sein Wunsch). Kurz war er dort aus (20:28), das Stocken kam aber vom Browser
+  // Aloha, der beim Scrollen das Fenster verändert (dagegen heldFest()), in Safari lief es ruhig.
+  if (!gross || !ziel || ruhig) {
     if (gross && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => kl('name-weg', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' }).observe(gross);
     else kl('name-weg', true);
     return;
@@ -3729,7 +3728,23 @@ function rauschen() {
   setzen(['1', '2', '3'].includes(RAUSCHEN) ? RAUSCHEN : '1');
   $$('#rk-probe button').forEach((b) => b.addEventListener('click', () => setzen(b.dataset.n)));
 }
-for (const f of [rauschen, kulisse, vorladen, nebel, tiefe, logoTiere, glimmen, nischen, arten, kalender, gruft, kopf, suche, ansicht, kalenderNeu]) { try { f(); } catch (e) { console.error(f.name, e); } }
+/* Am Handy steht die Höhe des Startbilds fest, sobald die Seite da ist (18.12.2026, 20:46, er: das Stocken gibt es nur im Browser
+   „Aloha“, nicht in Safari). Manche Browser am iPhone machen beim Scrollen ihre Leisten kleiner, indem sie das ganze Fenster verändern;
+   dann ändert sich auch svh, das Startbild wurde bei jedem Ein- und Ausblenden neu gesetzt und stockte. Neu nur, wenn sich die Breite
+   ändert (Drehen). */
+function heldFest() {
+  const n = $('.nacht'); if (!n || !GROB) return;
+  let breite = 0;
+  const setzen = () => {
+    if (innerWidth === breite) return;
+    breite = innerWidth;
+    n.style.height = n.style.minHeight = n.style.maxHeight = '';
+    const h = n.getBoundingClientRect().height;
+    if (h) { n.style.height = h.toFixed(1) + 'px'; n.style.minHeight = '0'; n.style.maxHeight = 'none'; }
+  };
+  setzen(); addEventListener('resize', setzen, { passive: true });
+}
+for (const f of [heldFest, rauschen, kulisse, vorladen, nebel, tiefe, logoTiere, glimmen, nischen, arten, kalender, gruft, kopf, suche, ansicht, kalenderNeu]) { try { f(); } catch (e) { console.error(f.name, e); } }
 (function bild(ms) { for (const f of laeufer) { try { if (!f(ms)) laeufer.delete(f); } catch (e) { laeufer.delete(f); console.error(e); } } if(!ruhig && laeufer.size)requestAnimationFrame(bild); })(performance.now());
 })();
 
