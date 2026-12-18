@@ -2226,7 +2226,9 @@ function nebel() {
   });
 }
 function tiefe() {
-  if(ruhig)return;
+  // Am Handy steht das Startbild still und scrollt einfach mit der Seite (18.12.2026, 20:19, er: stockt am Handy „immer noch“):
+  // Eine Verschiebung beim Scrollen hängt dort vom Browser ab (Safari rechnet sie nicht auf der Grafikkarte) und zittert gegen die Seite.
+  if (ruhig || GROB) return;
   const nacht = $('.nacht');
   if (nacht.classList.contains('kulisse-an') && SCROLL_ZEIT) {
     // Alles im Startbild wandert gemeinsam mit 0,22 der Scrollstrecke, bis das Startbild aus dem Blick ist (wie bisher, nur ohne Skript je Bild)
@@ -2243,7 +2245,6 @@ function tiefe() {
     setzen(); addEventListener('resize', setzen); if ('ResizeObserver' in window) new ResizeObserver(setzen).observe(nacht);
     return;
   }
-  if (GROB) return;   // Handy ohne Scroll-Zeitleiste: lieber ein ruhiges Startbild als eins, das gegen die Seite zittert
   const schichten = nacht.classList.contains('kulisse-an') ? [...nacht.children].map((e) => ({ e, t: .22 })) : $$('[data-t]', nacht).map((e) => ({ e, t: +e.dataset.t }));
   let letztes = -1;
   laeufer.add(() => {
@@ -3094,7 +3095,7 @@ function logoFlug() {
    nicht am ganzen Dokument (18.12.2026, 20:08, er: „auf Handy stockt das Main-Bild beim Scrollen, mehrfach“). */
 function logoFlugZeit(gross, ziel, WORT) {
   const st = scrollStil('stil-flug'), nacht = $('.nacht'), kopf = $('#kopf');
-  const faktor = SCROLL_ZEIT || !GROB ? .22 : 0;          // so weit wandert das Startbild beim Scrollen mit (ohne Tiefenwirkung am Handy: 0)
+  const faktor = GROB ? 0 : .22;                          // so weit wandert das Startbild beim Scrollen mit (am Handy steht es still: 0)
   let weg = Infinity, geo = null, schluessel = '', stand = '', schmutzig = true, text = '', letztY = -1;
   const messen = () => {
     if (html.classList.contains('in-ansicht')) return;
