@@ -1,12 +1,14 @@
 {
- "stand": "17.12.2026",
+ "stand": "18.12.2026",
  "quelle": "yugioh-card.com (Konami)",
  "releases": [
   {
    "datum": "2026-11-12",
    "name": "Magnificent Maestros",
    "welt": "tcg",
-   "art": "Set"
+   "art": "Set",
+   "bild": "bilder/tcg-magnificent-maestros.webp",
+   "id": "mams"
   },
   {
    "datum": "2026-11-21",
@@ -14,13 +16,29 @@
    "welt": "ocg",
    "art": "Konzept-Pack",
    "jp": "方界・マリンセス・ゴーストリック",
+   "id": "jp-rv02",
+   "info": "15 Packs mit je 5 Karten. 69 Karten im Set.",
    "bild": "bilder/ocg-revolution-booster.png"
+  },
+  {
+   "datum": "2026-12",
+   "ungefaehr": "Ende Dezember",
+   "name": "Art Expansion Box: Mouser",
+   "welt": "ocg",
+   "art": "Box",
+   "jp": "鉄獣式撃滅兵装“Mouser”",
+   "id": "jp-cg2116",
+   "info": "Nur bei Konami Style.",
+   "bild": "bilder/ocg-art-expansion-box-mouser.webp"
   },
   {
    "datum": "2026-12-03",
    "name": "Glorious Victors",
    "welt": "tcg",
-   "art": "Booster"
+   "art": "Booster",
+   "info": "60 Karten im Set. 7 Karten je Pack.",
+   "bild": "bilder/tcg-glorious-victors.webp",
+   "id": "glvi"
   },
   {
    "datum": "2026-12-05",
@@ -28,6 +46,8 @@
    "welt": "ocg",
    "art": "Structure Deck",
    "jp": "マギストス",
+   "id": "jp-ch03",
+   "info": "55 Karten je Deck.",
    "bild": "bilder/ocg-the-chronicles-deck-dx.png"
   },
   {
@@ -35,34 +55,44 @@
    "name": "Structure Deck: Seto Kaiba",
    "welt": "tcg",
    "art": "Structure Deck",
-   "bild": "bilder/tcg-structure-deck-seto-kaiba.webp"
+   "info": "45 Karten je Deck.",
+   "bild": "bilder/tcg-structure-deck-seto-kaiba.webp",
+   "id": "sdks"
   },
   {
    "datum": "2026-12-10",
    "name": "Structure Deck: Yugi Muto",
    "welt": "tcg",
-   "art": "Structure Deck"
+   "art": "Structure Deck",
+   "info": "45 Karten je Deck.",
+   "bild": "bilder/tcg-structure-deck-yugi-muto.webp",
+   "id": "sdmy"
   },
   {
    "datum": "2026-12-19",
    "name": "Premium Pack 2027",
    "welt": "ocg",
    "art": "Konzept-Pack",
-   "info": "Nur auf der Jump Festa und im Versandhandel",
+   "id": "jp-27pp",
+   "info": "10 Packs mit je 4 Karten. 32 Karten im Set. Nur auf der Jump Festa und im Versandhandel.",
    "bild": "bilder/ocg-premium-pack-2027.png"
   },
   {
    "datum": "2026-12-19",
-   "name": "Yu-Gi-Oh! The Dark Side of Dimensions 10th Anniversary Movie Box",
+   "name": "The Dark Side of Dimensions 10th Anniversary Movie Box",
    "welt": "ocg",
    "art": "Special Pack",
-   "bild": "bilder/ocg-yu-gi-oh-the-dark-side-of-dimensions-10th-anniversary-mo.png"
+   "id": "jp-mvb1",
+   "info": "10 Packs mit je 5 Karten. 56 Karten im Set.",
+   "bild": "bilder/ocg-the-dark-side-of-dimensions-10th-anniversary-movie-box.png"
   },
   {
    "datum": "2027-01-23",
    "name": "Pride and Soul",
    "welt": "ocg",
    "art": "Booster",
+   "id": "jp-paso",
+   "info": "30 Packs mit je 5 Karten. 80 Karten im Set.",
    "bild": "bilder/ocg-pride-and-soul.png"
   },
   {
@@ -70,20 +100,24 @@
    "name": "Unsterblicher Phönix",
    "welt": "tcg",
    "art": "Booster",
-   "bild": "bilder/tcg-unsterblicher-phoenix.webp"
+   "bild": "bilder/tcg-unsterblicher-phoenix.webp",
+   "id": "imph"
   },
   {
    "datum": "2027-02-25",
    "name": "Structure Deck: HERO Force",
    "welt": "tcg",
    "art": "Structure Deck",
-   "bild": "bilder/tcg-structure-deck-hero-force.webp"
+   "info": "55 Karten je Deck.",
+   "bild": "bilder/tcg-structure-deck-hero-force.webp",
+   "id": "sdhf"
   },
   {
    "datum": "2027-02-27",
    "name": "Rarity Collection: Climax Scene Edition",
    "welt": "ocg",
-   "art": "Special Pack"
+   "art": "Special Pack",
+   "id": "jp-cg2170"
   },
   {
    "datum": "2027-03",
@@ -92,7 +126,8 @@
    "welt": "ocg",
    "art": "Special Pack",
    "jp": "罪宝狩りの悪魔",
-   "info": "Nur bei Konami Style",
+   "id": "jp-cg2156",
+   "info": "Nur bei Konami Style.",
    "bild": "bilder/ocg-complete-file.png"
   },
   {
@@ -100,15 +135,17 @@
    "name": "Maze of Machines",
    "welt": "tcg",
    "art": "Booster",
-   "info": "7 Karten je Pack",
-   "bild": "bilder/tcg-maze-of-machines-display.webp"
+   "info": "153 Karten im Set. 7 Karten je Pack.",
+   "bild": "bilder/tcg-maze-of-machines-display.webp",
+   "id": "mzmc"
   },
   {
    "datum": "2027-04-29",
    "name": "Pride and Soul",
    "welt": "tcg",
    "art": "Booster",
-   "bild": "bilder/tcg-pride-and-soul.webp"
+   "bild": "bilder/tcg-pride-and-soul.webp",
+   "id": "paso"
   }
  ]
 }
