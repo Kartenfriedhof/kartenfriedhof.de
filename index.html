@@ -1852,7 +1852,7 @@ dialog.menue::backdrop,dialog.suche::backdrop{background:transparent}
 .kb>*{grid-row:1}
 .kb-logo{grid-column:1;display:flex;align-items:center;height:44px;color:inherit;transition:opacity var(--d-lang) var(--e-hover),visibility 0s}
 .kb-logo .kopf-logo{display:block;height:20px;width:auto;aspect-ratio:1361.8/112}
-html:not(.in-ansicht):not(.name-weg) .kb-logo{opacity:0;visibility:hidden;transition:opacity var(--d-lang) var(--e-hover),visibility 0s var(--d-lang)}
+html:not(.in-ansicht) .kopf:not(.name-weg) .kb-logo{opacity:0;visibility:hidden;transition:opacity var(--d-lang) var(--e-hover),visibility 0s var(--d-lang)}
 .kb-nav{grid-column:2;justify-self:center;display:flex;align-items:center;gap:2px;min-width:0}
 .kb-nav2{display:none}
 .kb-nav .kb-lupe-links{margin-right:2px}
@@ -1933,10 +1933,10 @@ html:not(.in-ansicht):not(.name-weg) .kb-logo{opacity:0;visibility:hidden;transi
 
 /* Flug des Namens in die Kopfleiste */
 .kb-logo .kopf-logo{transform-origin:0 0}
-html.flug:not(.in-ansicht) .kb-logo{opacity:1;visibility:visible;transition:none}
-html:not(.in-ansicht):not(.name-weg) .kb-logo{transition:none}   /* zurück nach oben: der Name im Startbild übernimmt an derselben Stelle */
-html.flug .kb-logo .kopf-logo{will-change:transform}
-html.flug .buehne .logo-gross,html.flug-fertig .buehne .logo-gross{visibility:hidden}
+html:not(.in-ansicht) .kopf.flug .kb-logo{opacity:1;visibility:visible;transition:none}
+html:not(.in-ansicht) .kopf:not(.name-weg) .kb-logo{transition:none}   /* zurück nach oben: der Name im Startbild übernimmt an derselben Stelle */
+.kopf.flug .kb-logo .kopf-logo{will-change:transform}
+.nacht.flug .buehne .logo-gross,.nacht.flug-fertig .buehne .logo-gross{visibility:hidden}
 /* Schrift der Einträge oben, vier Fassungen (ks1 bis ks4) */
 html.ks2 :is(.kb-nav a,.kb-nav2 a,.kb-wort-suche,.kb-rechts .kopf-whatnot){font-family:var(--titel);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
 html.ks3 :is(.kb-nav a,.kb-nav2 a,.kb-wort-suche,.kb-rechts .kopf-whatnot){font-family:var(--titel);font-weight:800;font-size:14px;letter-spacing:.07em;text-transform:uppercase}
@@ -2198,7 +2198,7 @@ function nebel() {
     const r = z.c.getBoundingClientRect(); if (!r.width || !r.height) return;
     const k = klemm(r.width / 280, 2, 4.5);
     const w = klemm(Math.round(r.width / k), 64, 512), h = klemm(Math.round(r.height / k), 48, 384);
-    if (w !== z.w || h !== z.h) { z.w = z.c.width = w; z.h = z.c.height = h; z.neu = true; }
+    if (w !== z.w || Math.abs(h - z.h) > z.h * .15) { z.w = z.c.width = w; z.h = z.c.height = h; z.neu = true; }   // kleine Höhenänderungen (Adressleiste) streckt der Browser
   });
   mass(); addEventListener('resize', mass); if ('ResizeObserver' in window) { const ro = new ResizeObserver(mass); ziele.forEach((z) => ro.observe(z.c)); }
   let zuletzt = 0, nebelPause = 0, nebelLetzt = 0;
@@ -2995,10 +2995,12 @@ function gruft() {
   const bau = $('#bau'), stellen = $$('#uhr b'), uhr = $('#uhr'), termin = $('#termin');
   const sek = $('#live');
   if (sek && bau) {
+    let bodenWert = '';
     const boden = () => { const r = sek.getBoundingClientRect(), b = bau.getBoundingClientRect(); if (!b.height) return;
-      sek.style.setProperty('--boden-y', (b.top - r.top + b.height * .913).toFixed(1) + 'px');
-      sek.style.setProperty('--boden-x', (b.left - r.left + b.width / 2).toFixed(1) + 'px'); };
-    boden(); new ResizeObserver(boden).observe(sek); addEventListener('resize', boden, { passive: true });
+      const y = (b.top - r.top + b.height * .913).toFixed(1) + 'px', x = (b.left - r.left + b.width / 2).toFixed(1) + 'px';
+      if (y + x === bodenWert) return; bodenWert = y + x;
+      sek.style.setProperty('--boden-y', y); sek.style.setProperty('--boden-x', x); };
+    boden(); new ResizeObserver(boden).observe(sek);   // nur echte Größenänderungen, nicht jedes Ein- und Ausblenden der Adressleiste am Handy
   }
   let war = false;
   new IntersectionObserver((es, io) => es.forEach((e) => {
@@ -3053,13 +3055,14 @@ function kopfInfo() {
 function logoFlug() {
   const gross = $('.buehne .logo-gross'), ziel = $('.kb-logo .kopf-logo'), halter = $('.kb-logo'), tiere = () => $('.logo-tiere');
   const WORT = [(-106 + 251.4) / 259.4, (6 + 251.4) / 259.4];        // Lage des Schriftzugs im großen Logo (viewBox 2.3 -251.4 1361.8 259.4)
-  const ende = (fertig) => { html.classList.remove('flug'); html.classList.toggle('flug-fertig', fertig); html.classList.toggle('name-weg', fertig); ziel.style.transform = ''; const t = tiere(); if (t) t.style.opacity = ''; };
+  const kl = (k, v) => [$('#kopf'), $('.nacht')].forEach((el) => el && el.classList.toggle(k, v));   // Zustände an Kopfleiste und Startbild, nicht am Dokument
+  const ende = (fertig) => { kl('flug', false); kl('flug-fertig', fertig); kl('name-weg', fertig); ziel.style.transform = ''; const t = tiere(); if (t) t.style.opacity = ''; };
   if (!gross || !ziel || ruhig) {
-    if (gross && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => html.classList.toggle('name-weg', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' }).observe(gross);
-    else html.classList.add('name-weg');
+    if (gross && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => kl('name-weg', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' }).observe(gross);
+    else kl('name-weg', true);
     return;
   }
-  if (SCROLL_ZEIT && $('.nacht.kulisse-an')) return logoFlugZeit(gross, ziel, WORT);
+  if ($('.nacht.kulisse-an')) return logoFlugZeit(gross, ziel, WORT);
   let letzt = '';
   laeufer.add(() => {
     const sy = Math.max(0, scrollY), zustand = sy + '|' + innerWidth + '|' + html.className.length;
@@ -3079,63 +3082,76 @@ function logoFlug() {
     const e = p * p * (3 - 2 * p);
     const l = W.l + (T.l - W.l) * e, t = W.t + (T.t - W.t) * e, b = W.b + (T.b - W.b) * e;
     ziel.style.transform = `translate(${(l - T.l).toFixed(2)}px,${(t - T.t).toFixed(2)}px) scale(${(b / T.b).toFixed(4)})`;
-    html.classList.add('flug'); html.classList.remove('flug-fertig', 'name-weg');
+    kl('flug', true); kl('flug-fertig', false); kl('name-weg', false);
     const f = tiere(); if (f) f.style.opacity = Math.max(0, 1 - p * 3).toFixed(3);
     return true;
   });
 }
-/* Dieselbe Flugbahn, aber als Keyframes an der Scroll-Zeitleiste: Das Skript misst nur bei Größenänderung und rechnet die Bahn
-   in 24 Stützstellen vor (Name wandert mit 0,78 nach oben, das Logo gleitet nach smoothstep zum Platz in der Kopfleiste).
-   Beim Scrollen schaltet es nur noch die Zustände (Name sichtbar, im Flug, gelandet). */
+/* Flug des Namens in die Kopfleiste. Das Skript misst nur, wenn sich die Lage wirklich ändert (Größe, Szene gesetzt, Schrift geladen),
+   und rechnet die Bahn in 24 Stützstellen vor (Name wandert mit 0,78 nach oben, das Logo gleitet nach smoothstep zum Platz in der Kopfleiste).
+   Mit Scroll-Zeitleiste fährt die Grafikkarte die Bahn, sonst setzt ein Läufer sie aus den gemerkten Werten, ohne Layout zu lesen.
+   Beim Scrollen schaltet das Skript nur noch die Zustände (Name sichtbar, im Flug, gelandet), und zwar an Kopfleiste und Startbild,
+   nicht am ganzen Dokument (18.12.2026, 20:08, er: „auf Handy stockt das Main-Bild beim Scrollen, mehrfach“). */
 function logoFlugZeit(gross, ziel, WORT) {
-  const st = scrollStil('stil-flug'), nacht = $('.nacht'), buehne = $('.nacht .buehne');
-  let weg = Infinity, schluessel = '', stand = '';
+  const st = scrollStil('stil-flug'), nacht = $('.nacht'), kopf = $('#kopf');
+  const faktor = SCROLL_ZEIT || !GROB ? .22 : 0;          // so weit wandert das Startbild beim Scrollen mit (ohne Tiefenwirkung am Handy: 0)
+  let weg = Infinity, geo = null, schluessel = '', stand = '', schmutzig = true, text = '', letztY = -1;
   const messen = () => {
     if (html.classList.contains('in-ansicht')) return;
-    html.classList.add('flug-mess');
+    ziel.style.animation = 'none'; ziel.style.transform = 'none';   // nur das Logo selbst, kein Umschalten am Dokument
     const z = ziel.getBoundingClientRect(), g = gross.getBoundingClientRect();
-    const ty = parseFloat((getComputedStyle(buehne).translate || '0 0').split(' ')[1]) || 0;
-    html.classList.remove('flug-mess');
+    ziel.style.animation = ''; ziel.style.transform = '';
     if (!g.width || !z.width) return;
-    const nh = nacht.offsetHeight, T = { l: z.left, t: z.top, b: z.width };
-    const W0 = { l: g.left, t: g.top + g.height * WORT[0] + scrollY - ty, b: g.width };   // Lage des Namens ganz oben
+    schmutzig = false;
+    const nh = nacht.offsetHeight, sy = Math.max(0, scrollY), T = { l: z.left, t: z.top, b: z.width };
+    const W0 = { l: g.left, t: g.top + g.height * WORT[0] + sy - faktor * Math.min(sy, nh), b: g.width };   // Lage des Namens ganz oben
     weg = Math.max(160, (W0.t - T.t) * .85);
+    geo = { W0, T, nh };
     const N = 24, k = [];
-    for (let i = 0; i <= N; i++) {
-      const p = i / N, sy = p * weg, e = p * p * (3 - 2 * p);
-      const wt = W0.t - sy + .22 * Math.min(sy, nh);
-      const l = W0.l + (T.l - W0.l) * e, t = wt + (T.t - wt) * e, b = W0.b + (T.b - W0.b) * e;
-      k.push(i === N ? '100%{transform:none}' : `${(p * 100).toFixed(3)}%{transform:translate(${(l - T.l).toFixed(2)}px,${(t - T.t).toFixed(2)}px) scale(${(b / T.b).toFixed(4)})}`);
-    }
+    for (let i = 0; i <= N; i++) k.push(i === N ? '100%{transform:none}' : `${(i / N * 100).toFixed(3)}%{transform:${bahn(i / N * weg)}}`);
     const r = 'animation-timeline:scroll(root block);animation-range:0px ';
-    st.textContent = `@keyframes flugbahn{${k.join('')}}@keyframes tiere-weg{to{opacity:0}}`
-      + `html:not(.in-ansicht):not(.flug-mess) .kb-logo .kopf-logo{animation:flugbahn linear both;${r}${weg.toFixed(1)}px}`
+    const neu = !SCROLL_ZEIT ? '' : `@keyframes flugbahn{${k.join('')}}@keyframes tiere-weg{to{opacity:0}}`
+      + `html:not(.in-ansicht) .kb-logo .kopf-logo{animation:flugbahn linear both;${r}${weg.toFixed(1)}px}`
       + `html:not(.in-ansicht) .logo-tiere{animation:tiere-weg linear both;${r}${(weg / 3).toFixed(1)}px}`
-      // Grund der Kopfleiste blendet mit dem Flug des Logos ein, statt bei 8 px auf einen Schlag dazustehen (18.12.2026, 19:21, er: „beim Scrollen geht es suddenly weg“)
-      + `@keyframes kopf-ein{from{opacity:0}to{opacity:1}}html.kopf-zeit:not(.in-ansicht) .kopf::before{transition:none;animation:kopf-ein linear both;${r}${weg.toFixed(1)}px}`;
-    html.classList.add('kopf-zeit');
+      // Grund der Kopfleiste blendet mit dem Flug des Logos ein, statt bei 8 px auf einen Schlag dazustehen (18.12.2026, 19:21)
+      + `@keyframes kopf-ein{from{opacity:0}to{opacity:1}}html:not(.in-ansicht) .kopf.kopf-zeit::before{transition:none;animation:kopf-ein linear both;${r}${weg.toFixed(1)}px}`;
+    if (neu !== text) { text = neu; st.textContent = neu; }        // nur bei echter Änderung, sonst rechnet der Browser alle Stile neu
+    if (SCROLL_ZEIT) kopf.classList.add('kopf-zeit');
+  };
+  const bahn = (sy) => {
+    const { W0, T, nh } = geo, p = Math.min(1, sy / weg), e = p * p * (3 - 2 * p);
+    const wt = W0.t - sy + faktor * Math.min(sy, nh);
+    const l = W0.l + (T.l - W0.l) * e, t = wt + (T.t - wt) * e, b = W0.b + (T.b - W0.b) * e;
+    return `translate(${(l - T.l).toFixed(2)}px,${(t - T.t).toFixed(2)}px) scale(${(b / T.b).toFixed(4)})`;
   };
   const setz = (flug, fertig) => {
     const s = flug + '' + fertig; if (s === stand) return; stand = s;
-    html.classList.toggle('flug', flug); html.classList.toggle('flug-fertig', fertig); html.classList.toggle('name-weg', fertig);
+    for (const el of [kopf, nacht]) { el.classList.toggle('flug', flug); el.classList.toggle('flug-fertig', fertig); el.classList.toggle('name-weg', fertig); }
   };
   const zustand = () => {
     if (html.classList.contains('in-ansicht')) return setz(false, true);
     const sy = Math.max(0, scrollY);
     if (sy >= 1 && html.classList.contains('laedt')) zeigen();
-    if (sy >= 1 && html.classList.contains('intro') && auftaktEnde) { auftaktEnde(); messen(); }
+    if (sy >= 1 && html.classList.contains('intro') && auftaktEnde) { auftaktEnde(); schmutzig = true; }
     if (sy < 1 || html.classList.contains('intro')) return setz(false, false);
-    if (stand === '' || stand === 'falsefalse') messen();    // Flug beginnt: Lage des Namens frisch messen (beim ersten Besuch rückt er noch, wenn die Kulisse ankommt)
+    if (schmutzig || !geo) messen();
     setz(sy < weg, sy >= weg);
   };
+  const neuMessen = () => { schmutzig = true; if (scrollY < 1 || stand !== 'truefalse') { messen(); zustand(); } };
   addEventListener('scroll', zustand, { passive: true });
-  if ('ResizeObserver' in window) { const ro = new ResizeObserver(() => { messen(); zustand(); }); ro.observe(gross); ro.observe(ziel); ro.observe(nacht); }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { messen(); zustand(); });
-  addEventListener('kulisse-gesetzt', () => { messen(); zustand(); });
-  addEventListener('load', () => { messen(); zustand(); });
-  laeufer.add(() => {   // Auftakt vorbei, Ansicht gewechselt, Fenster anders: neu messen (ohne Layout zu erzwingen, solange sich nichts ändert)
-    const s = innerWidth + '|' + innerHeight + '|' + html.classList.contains('intro') + '|' + html.classList.contains('in-ansicht') + '|' + html.classList.contains('laedt');
-    if (s !== schluessel) { schluessel = s; stand = ''; messen(); zustand(); }
+  if ('ResizeObserver' in window) { const ro = new ResizeObserver(neuMessen); ro.observe(gross); ro.observe(ziel); ro.observe(nacht); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(neuMessen);
+  addEventListener('kulisse-gesetzt', neuMessen);
+  addEventListener('load', neuMessen);
+  laeufer.add(() => {
+    // Auftakt vorbei, Ansicht gewechselt, Fenster breiter oder schmaler: neu messen. Die Höhe des Fensters zählt hier nicht: Am Handy
+    // ändert sie sich beim Scrollen mit der Adressleiste, das Startbild aber nicht (svh); echte Höhenänderungen meldet der ResizeObserver.
+    const s = innerWidth + '|' + html.classList.contains('intro') + '|' + html.classList.contains('in-ansicht') + '|' + html.classList.contains('laedt');
+    if (s !== schluessel) { schluessel = s; stand = ''; neuMessen(); }
+    if (!SCROLL_ZEIT && geo && stand === 'truefalse') {              // ohne Scroll-Zeitleiste: Bahn aus den gemerkten Werten, ohne Layout zu lesen
+      const sy = Math.round(scrollY);
+      if (sy !== letztY) { letztY = sy; ziel.style.transform = bahn(sy); const t = $('.logo-tiere'); if (t) t.style.opacity = Math.max(0, 1 - sy / weg * 3).toFixed(3); }
+    } else if (!SCROLL_ZEIT && letztY !== -1 && stand !== 'truefalse') { letztY = -1; ziel.style.transform = ''; const t = $('.logo-tiere'); if (t) t.style.opacity = ''; }
     return true;
   });
 }
@@ -3663,12 +3679,18 @@ function kulisse() {
     if (kerzen) kerzen.innerHTML = a.flammen.slice(5).map(([u, v], i) => { const [x, y] = P(u, v);
       return `<i style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--g:${(dw * .045).toFixed(1)}px;--d:${(-i * .73).toFixed(2)}s"></i>`; }).join('');
   };
-  let aenderung;
+  let aenderung, mass = '';
   const neuMessen=()=>{
     if(aenderung || n.closest('[hidden]'))return;
-    aenderung=requestAnimationFrame(()=>{aenderung=0;setze();});
+    aenderung=requestAnimationFrame(()=>{
+      aenderung=0;
+      // Nur wenn sich das Startbild selbst ändert: Am Handy blendet die Adressleiste beim Scrollen ein und aus und meldet jedes Mal
+      // eine neue Fenstergröße, das Startbild (svh) bleibt gleich. Vorher wurde die Szene dabei jedes Mal neu gesetzt (18.12.2026, Stocken).
+      const m = n.clientWidth + 'x' + n.clientHeight + (matchMedia('(max-aspect-ratio: 4/5)').matches ? 'h' : 'q');
+      if (m === mass) return; mass = m; setze();
+    });
   };
-  setze(); addEventListener('resize', neuMessen, { passive:true });
+  setze(); mass = n.clientWidth + 'x' + n.clientHeight + (matchMedia('(max-aspect-ratio: 4/5)').matches ? 'h' : 'q'); addEventListener('resize', neuMessen, { passive:true });
   if (img && !img.complete) img.addEventListener('load', setze, { once: true });
   addEventListener('held', setze);
 }
