@@ -1817,7 +1817,10 @@ dialog.menue::backdrop,dialog.suche::backdrop{background:transparent}
 }
 @media(min-width:1024px) and (min-aspect-ratio:1/1){
   .nacht.kulisse-an{
-    --kompakt:1;min-height:480px;max-height:700px;
+    /* Höhe im Verhältnis zum Fenster (18.12.2026, 19:34, er mit zwei Bildern: „weiter raus zoomen, es ist zu nah“): In einem hohen
+       Fenster nahm das Startbild 72 % ein und darunter begann der nächste Abschnitt, so will er es; in seinem flacheren Fenster füllte es
+       alles und wirkte zu nah. Jetzt immer 72 % der Fensterhöhe, die Szene darin wächst mit der Höhe (kulisse()). */
+    --kompakt:1;height:72svh;min-height:480px;max-height:700px;
     -webkit-mask-image:linear-gradient(#000 77%,rgba(0,0,0,.92) 84%,rgba(0,0,0,.48) 93%,transparent);
     mask-image:linear-gradient(#000 77%,rgba(0,0,0,.92) 84%,rgba(0,0,0,.48) 93%,transparent)
   }
@@ -3591,7 +3594,11 @@ function kulisse() {
     const basis = Math.max(bildbreite / a.bild[0], Hh / a.bild[1]);
     // Die seitlichen Packungen bleiben auch in kurzen Fenstern mindestens 44 px breit.
     const minZoom = 184 / (basis * a.bild[0] * (a.sarg.rechts-a.sarg.links) * .905);
-    const zoom = Math.min(V.zoom, Math.max(1.06,minZoom,Hh/(kompakt?328:469))), sk = basis * zoom;
+    let zoom = Math.min(V.zoom, Math.max(1.06,minZoom,Hh/(kompakt?328:469)));
+    // Am Desktop richtet sich die Größe der Szene nach der Höhe des Startbilds: 700 px hoch zeigt sie in Maßstab 0,775 (so wie in seinem
+    // hohen Fenster), flacher entsprechend kleiner, nie kleiner als nötig, um die Breite zu füllen (18.12.2026, „zu nah“).
+    if (kompakt) zoom = Math.max(1, minZoom, Math.min(zoom, Hh / 903 / basis));
+    const sk = basis * zoom;
     n.style.setProperty('--k-zoom',zoom);
     const dw = a.bild[0] * sk, dh = a.bild[1] * sk, ox = (W - dw) / 2, oy = Hh - dh, P = (u, v) => [ox + dw * u, oy + dh * v];
     const m = P(a.mond[0], a.mond[1]), cx = P((a.sarg.links + a.sarg.rechts) / 2, 0)[0];
@@ -3622,7 +3629,7 @@ function kulisse() {
         const r = Math.abs(parseFloat(getComputedStyle(g).getPropertyValue('--r')) || 0) * Math.PI / 180, w = g.offsetWidth, h = g.offsetHeight;
         return y0(g) + h / 2 - (h / 2 * Math.cos(r) + w / 2 * Math.sin(r)) - 14;
       })), luft = Math.min(36, Math.max(18, Hh * .03));
-      const platz = oben - luft - (kopf + 18), logoB = Math.min(kompakt?434:620, W - 32, platz * 4.4);
+      const platz = oben - luft - (kopf + 18), logoB = Math.min(kompakt ? 434 * Math.min(1, Hh / 700) : 620, W - 32, platz * 4.4);
       n.style.setProperty('--k-logo-b', Math.max(160, logoB).toFixed(1) + 'px');
       const lh = ($('.logo-rahmen', n) || { offsetHeight: 100 }).offsetHeight, mitte = kopf + (oben - kopf) * .47;
       const unterkante = Math.min(oben - luft, Math.max(mitte + lh / 2, kopf + 18 + lh));
