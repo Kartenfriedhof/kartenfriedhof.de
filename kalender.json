@@ -1,5 +1,5 @@
 {
- "stand": "18.12.2026",
+ "stand": "21.12.2026",
  "quelle": "yugioh-card.com (Konami)",
  "releases": [
   {
@@ -7,6 +7,7 @@
    "name": "Magnificent Maestros",
    "welt": "tcg",
    "art": "Set",
+   "info": "3 Packs mit je 5 Karten.",
    "bild": "bilder/tcg-magnificent-maestros.webp",
    "id": "mams"
   },
@@ -117,7 +118,9 @@
    "name": "Rarity Collection: Climax Scene Edition",
    "welt": "ocg",
    "art": "Special Pack",
-   "id": "jp-cg2170"
+   "id": "jp-rc05",
+   "info": "15 Packs mit je 4 Karten. 80 Karten im Set.",
+   "bild": "bilder/ocg-rarity-collection-climax-scene-edition.png"
   },
   {
    "datum": "2027-03",
@@ -138,6 +141,20 @@
    "info": "153 Karten im Set. 7 Karten je Pack.",
    "bild": "bilder/tcg-maze-of-machines-display.webp",
    "id": "mzmc"
+  },
+  {
+   "datum": "2027-03-27",
+   "name": "Encounter Deck",
+   "welt": "ocg",
+   "art": "Structure Deck",
+   "id": "jp-cg2209"
+  },
+  {
+   "datum": "2027-04-24",
+   "name": "Heroic Spectacle",
+   "welt": "ocg",
+   "art": "Booster",
+   "id": "jp-cg2215"
   },
   {
    "datum": "2027-04-29",
