@@ -1,0 +1,153 @@
+{
+ "revolution-booster-japan": {
+  "datum": "2026-11-21",
+  "name": "Revolution Booster",
+  "welt": "ocg",
+  "art": "Konzept-Pack",
+  "jp": "方界・マリンセス・ゴーストリック",
+  "id": "jp-rv02",
+  "info": "15 Packs mit je 5 Karten. 69 Karten im Set.",
+  "bild": "bilder/ocg-revolution-booster.png",
+  "karten": 69
+ },
+ "art-expansion-box-mouser-japan": {
+  "datum": "2026-12",
+  "ungefaehr": "Ende Dezember",
+  "name": "Art Expansion Box: Mouser",
+  "welt": "ocg",
+  "art": "Box",
+  "jp": "鉄獣式撃滅兵装“Mouser”",
+  "id": "jp-cg2116",
+  "info": "Nur bei Konami Style.",
+  "bild": "bilder/ocg-art-expansion-box-mouser.webp"
+ },
+ "glorious-victors": {
+  "datum": "2026-12-03",
+  "name": "Glorious Victors",
+  "welt": "tcg",
+  "art": "Booster",
+  "info": "60 Karten im Set. 7 Karten je Pack.",
+  "bild": "bilder/tcg-glorious-victors.webp",
+  "id": "glvi",
+  "karten": 60
+ },
+ "the-chronicles-deck-dx-japan": {
+  "datum": "2026-12-05",
+  "name": "The Chronicles Deck DX",
+  "welt": "ocg",
+  "art": "Structure Deck",
+  "jp": "マギストス",
+  "id": "jp-ch03",
+  "info": "55 Karten je Deck.",
+  "bild": "bilder/ocg-the-chronicles-deck-dx.png",
+  "karten": 60
+ },
+ "structure-deck-seto-kaiba": {
+  "datum": "2026-12-10",
+  "name": "Structure Deck: Seto Kaiba",
+  "welt": "tcg",
+  "art": "Structure Deck",
+  "info": "45 Karten je Deck.",
+  "bild": "bilder/tcg-structure-deck-seto-kaiba.webp",
+  "id": "sdks",
+  "karten": 44
+ },
+ "structure-deck-yugi-muto": {
+  "datum": "2026-12-10",
+  "name": "Structure Deck: Yugi Muto",
+  "welt": "tcg",
+  "art": "Structure Deck",
+  "info": "45 Karten je Deck.",
+  "bild": "bilder/tcg-structure-deck-yugi-muto.webp",
+  "id": "sdmy",
+  "karten": 45
+ },
+ "premium-pack-2027-japan": {
+  "datum": "2026-12-19",
+  "name": "Premium Pack 2027",
+  "welt": "ocg",
+  "art": "Konzept-Pack",
+  "id": "jp-27pp",
+  "info": "10 Packs mit je 4 Karten. 32 Karten im Set. Nur auf der Jump Festa und im Versandhandel.",
+  "bild": "bilder/ocg-premium-pack-2027.png",
+  "karten": 32
+ },
+ "the-dark-side-of-dimensions-10th-anniversary-movie-box-japan": {
+  "datum": "2026-12-19",
+  "name": "The Dark Side of Dimensions 10th Anniversary Movie Box",
+  "welt": "ocg",
+  "art": "Special Pack",
+  "id": "jp-mvb1",
+  "info": "10 Packs mit je 5 Karten. 56 Karten im Set.",
+  "bild": "bilder/ocg-the-dark-side-of-dimensions-10th-anniversary-movie-box.png"
+ },
+ "pride-and-soul-japan": {
+  "datum": "2027-01-23",
+  "name": "Pride and Soul",
+  "welt": "ocg",
+  "art": "Booster",
+  "id": "jp-paso",
+  "info": "30 Packs mit je 5 Karten. 80 Karten im Set.",
+  "bild": "bilder/ocg-pride-and-soul.png",
+  "karten": 46
+ },
+ "unsterblicher-phoenix": {
+  "datum": "2027-01-28",
+  "name": "Unsterblicher Phönix",
+  "welt": "tcg",
+  "art": "Booster",
+  "bild": "bilder/tcg-unsterblicher-phoenix.webp",
+  "id": "imph",
+  "karten": 24
+ },
+ "structure-deck-hero-force": {
+  "datum": "2027-02-25",
+  "name": "Structure Deck: HERO Force",
+  "welt": "tcg",
+  "art": "Structure Deck",
+  "info": "55 Karten je Deck.",
+  "bild": "bilder/tcg-structure-deck-hero-force.webp",
+  "id": "sdhf",
+  "karten": 25
+ },
+ "rarity-collection-climax-scene-edition-japan": {
+  "datum": "2027-02-27",
+  "name": "Rarity Collection: Climax Scene Edition",
+  "welt": "ocg",
+  "art": "Special Pack",
+  "id": "jp-rc05",
+  "info": "15 Packs mit je 4 Karten. 80 Karten im Set.",
+  "bild": "bilder/ocg-rarity-collection-climax-scene-edition.png",
+  "karten": 14
+ },
+ "complete-file-japan": {
+  "datum": "2027-03",
+  "ungefaehr": "Ende März",
+  "name": "Complete File",
+  "welt": "ocg",
+  "art": "Special Pack",
+  "jp": "罪宝狩りの悪魔",
+  "id": "jp-cg2156",
+  "info": "Nur bei Konami Style.",
+  "bild": "bilder/ocg-complete-file.png",
+  "karten": 78
+ },
+ "maze-of-machines": {
+  "datum": "2027-03-18",
+  "name": "Maze of Machines",
+  "welt": "tcg",
+  "art": "Booster",
+  "info": "153 Karten im Set. 7 Karten je Pack.",
+  "bild": "bilder/tcg-maze-of-machines-display.webp",
+  "id": "mzmc",
+  "karten": 52
+ },
+ "pride-and-soul": {
+  "datum": "2027-04-29",
+  "name": "Pride and Soul",
+  "welt": "tcg",
+  "art": "Booster",
+  "bild": "bilder/tcg-pride-and-soul.webp",
+  "id": "paso"
+ }
+}

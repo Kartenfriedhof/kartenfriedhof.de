@@ -1,0 +1,30 @@
+# Preise zu den Kartenlisten, jeden Morgen aus der Preisliste von Cardmarket (dort nachts neu). Liegt im Repo der Website unter
+# .github/workflows/preise.yml (online-stellen.sh kopiert es dorthin). Schreibt nur karten/preise.json.
+name: Kartenpreise
+on:
+  schedule:
+    - cron: '41 4 * * *'        # täglich früh (UTC)
+  workflow_dispatch:
+concurrency: abgleich
+permissions:
+  contents: write
+  pages: write
+jobs:
+  preise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 abgleich/preise.py .
+      - name: Hochladen, wenn sich etwas geändert hat
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name Kartenfriedhof
+          git config user.email info@kartenfriedhof.de
+          git add karten/preise.json
+          if git diff --cached --quiet; then echo "Nichts Neues"; exit 0; fi
+          git commit -m "Kartenpreise von heute"
+          git pull --rebase
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true

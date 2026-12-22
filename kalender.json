@@ -9,7 +9,8 @@
    "art": "Set",
    "info": "3 Packs mit je 5 Karten.",
    "bild": "bilder/tcg-magnificent-maestros.webp",
-   "id": "mams"
+   "id": "mams",
+   "ziel": "magnificent-maestros/"
   },
   {
    "datum": "2026-11-21",
@@ -19,7 +20,8 @@
    "jp": "方界・マリンセス・ゴーストリック",
    "id": "jp-rv02",
    "info": "15 Packs mit je 5 Karten. 69 Karten im Set.",
-   "bild": "bilder/ocg-revolution-booster.png"
+   "bild": "bilder/ocg-revolution-booster.png",
+   "karten": 69
   },
   {
    "datum": "2026-12",
@@ -39,7 +41,8 @@
    "art": "Booster",
    "info": "60 Karten im Set. 7 Karten je Pack.",
    "bild": "bilder/tcg-glorious-victors.webp",
-   "id": "glvi"
+   "id": "glvi",
+   "karten": 60
   },
   {
    "datum": "2026-12-05",
@@ -49,7 +52,8 @@
    "jp": "マギストス",
    "id": "jp-ch03",
    "info": "55 Karten je Deck.",
-   "bild": "bilder/ocg-the-chronicles-deck-dx.png"
+   "bild": "bilder/ocg-the-chronicles-deck-dx.png",
+   "karten": 60
   },
   {
    "datum": "2026-12-10",
@@ -58,7 +62,8 @@
    "art": "Structure Deck",
    "info": "45 Karten je Deck.",
    "bild": "bilder/tcg-structure-deck-seto-kaiba.webp",
-   "id": "sdks"
+   "id": "sdks",
+   "karten": 44
   },
   {
    "datum": "2026-12-10",
@@ -67,7 +72,8 @@
    "art": "Structure Deck",
    "info": "45 Karten je Deck.",
    "bild": "bilder/tcg-structure-deck-yugi-muto.webp",
-   "id": "sdmy"
+   "id": "sdmy",
+   "karten": 45
   },
   {
    "datum": "2026-12-19",
@@ -76,7 +82,8 @@
    "art": "Konzept-Pack",
    "id": "jp-27pp",
    "info": "10 Packs mit je 4 Karten. 32 Karten im Set. Nur auf der Jump Festa und im Versandhandel.",
-   "bild": "bilder/ocg-premium-pack-2027.png"
+   "bild": "bilder/ocg-premium-pack-2027.png",
+   "karten": 32
   },
   {
    "datum": "2026-12-19",
@@ -94,7 +101,8 @@
    "art": "Booster",
    "id": "jp-paso",
    "info": "30 Packs mit je 5 Karten. 80 Karten im Set.",
-   "bild": "bilder/ocg-pride-and-soul.png"
+   "bild": "bilder/ocg-pride-and-soul.png",
+   "karten": 46
   },
   {
    "datum": "2027-01-28",
@@ -102,7 +110,8 @@
    "welt": "tcg",
    "art": "Booster",
    "bild": "bilder/tcg-unsterblicher-phoenix.webp",
-   "id": "imph"
+   "id": "imph",
+   "karten": 24
   },
   {
    "datum": "2027-02-25",
@@ -111,7 +120,8 @@
    "art": "Structure Deck",
    "info": "55 Karten je Deck.",
    "bild": "bilder/tcg-structure-deck-hero-force.webp",
-   "id": "sdhf"
+   "id": "sdhf",
+   "karten": 25
   },
   {
    "datum": "2027-02-27",
@@ -120,7 +130,8 @@
    "art": "Special Pack",
    "id": "jp-rc05",
    "info": "15 Packs mit je 4 Karten. 80 Karten im Set.",
-   "bild": "bilder/ocg-rarity-collection-climax-scene-edition.png"
+   "bild": "bilder/ocg-rarity-collection-climax-scene-edition.png",
+   "karten": 14
   },
   {
    "datum": "2027-03",
@@ -131,7 +142,8 @@
    "jp": "罪宝狩りの悪魔",
    "id": "jp-cg2156",
    "info": "Nur bei Konami Style.",
-   "bild": "bilder/ocg-complete-file.png"
+   "bild": "bilder/ocg-complete-file.png",
+   "karten": 78
   },
   {
    "datum": "2027-03-18",
@@ -140,7 +152,8 @@
    "art": "Booster",
    "info": "153 Karten im Set. 7 Karten je Pack.",
    "bild": "bilder/tcg-maze-of-machines-display.webp",
-   "id": "mzmc"
+   "id": "mzmc",
+   "karten": 52
   },
   {
    "datum": "2027-03-27",

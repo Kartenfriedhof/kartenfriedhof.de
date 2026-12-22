@@ -1,33 +1,45 @@
 # Wöchentlicher Abgleich des Release-Kalenders. Liegt im Repo der Website unter .github/workflows/kalender.yml
-# (online-stellen.sh kopiert es dorthin). Holt Termine und Packungsbilder von yugioh-card.com (Displays von TCG-Booster-Sets von Yugipedia), schreibt kalender.json und bilder/.
+# (online-stellen.sh kopiert es dorthin). Drei Schritte:
+#   kalender.py  Termine und Packungsbilder von yugioh-card.com (Displays von TCG-Booster-Sets von Yugipedia)
+#   listen.py    Kartenlisten der Releases von Yugipedia, mit Bildern und der passenden Edition bei Cardmarket (nutzt karten.py)
+#   seiten.py    eigene Seite, Vorschaubild und Eintrag in der Sitemap je Release
 name: Release-Kalender
 on:
   schedule:
     - cron: '23 3 * * 1'        # montags früh (UTC)
   workflow_dispatch:
+concurrency: abgleich
 permissions:
   contents: write
   pages: write
 jobs:
   abgleich:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 60
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'          # feste Version, für die es Pillow fertig gebaut gibt
-      - run: pip install --quiet pillow==11.0.0      # nur zum Verkleinern der Displays von Yugipedia, ohne geht es auch (dann PNG)
+      - run: pip install --quiet pillow==11.0.0      # verkleinert Displays von Yugipedia und baut die Vorschaubilder, ohne geht es auch
         continue-on-error: true
       - run: python3 abgleich/kalender.py .
+      - run: python3 abgleich/listen.py .
+        continue-on-error: true
+      - run: python3 abgleich/preise.py .
+        continue-on-error: true
+      - run: python3 abgleich/seiten.py .
       - name: Hochladen, wenn sich etwas geändert hat
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name Kartenfriedhof
           git config user.email info@kartenfriedhof.de
-          git add kalender.json bilder
+          git add kalender.json bilder karten release teilen sitemap.xml abgleich
           if git diff --cached --quiet; then echo "Nichts Neues"; exit 0; fi
           git commit -m "Release-Kalender abgeglichen"
+          git pull --rebase
           git push
           gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
