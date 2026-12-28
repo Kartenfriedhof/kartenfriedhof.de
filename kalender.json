@@ -1,17 +1,7 @@
 {
- "stand": "22.12.2026",
+ "stand": "28.12.2026",
  "quelle": "yugioh-card.com (Konami)",
  "releases": [
-  {
-   "datum": "2026-11-12",
-   "name": "Magnificent Maestros",
-   "welt": "tcg",
-   "art": "Set",
-   "info": "3 Packs mit je 5 Karten.",
-   "bild": "bilder/tcg-magnificent-maestros.webp",
-   "id": "mams",
-   "ziel": "magnificent-maestros/"
-  },
   {
    "datum": "2026-11-21",
    "name": "Revolution Booster",
@@ -102,7 +92,7 @@
    "id": "jp-paso",
    "info": "30 Packs mit je 5 Karten. 80 Karten im Set.",
    "bild": "bilder/ocg-pride-and-soul.png",
-   "karten": 48
+   "karten": 57
   },
   {
    "datum": "2027-01-28",
